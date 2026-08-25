@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RTOS 智能洞察实验室</title>
+    <meta
+      name="description"
+      content="面向嵌入式软件工程师的 RTOS 调度模拟与 AI 日志诊断工具。"
+    />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">嵌入式软件 AI 项目</p>
+          <h1>RTOS 智能洞察实验室</h1>
+        </div>
+        <div class="actions">
+          <button id="resetBtn" class="icon-btn" type="button" title="重置场景" aria-label="重置场景">
+            ↻
+          </button>
+          <button id="exportBtn" class="primary-btn" type="button">导出报告</button>
+        </div>
+      </header>
+
+      <section class="summary" aria-label="系统摘要指标">
+        <article class="metric">
+          <span>CPU 利用率</span>
+          <strong id="cpuMetric">0%</strong>
+          <small id="cpuState">准备就绪</small>
+        </article>
+        <article class="metric">
+          <span>Deadline 超时</span>
+          <strong id="missMetric">0</strong>
+          <small id="missState">正常</small>
+        </article>
+        <article class="metric">
+          <span>栈空间风险</span>
+          <strong id="stackMetric">0</strong>
+          <small id="stackState">正常</small>
+        </article>
+        <article class="metric">
+          <span>AI 诊断结果</span>
+          <strong id="findingMetric">0</strong>
+          <small>本地分类器</small>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel task-panel">
+          <div class="panel-head">
+            <h2>任务模型</h2>
+            <button id="addTaskBtn" class="small-btn" type="button">添加任务</button>
+          </div>
+
+          <label class="select-row" for="scenarioSelect">
+            <span>场景</span>
+            <select id="scenarioSelect">
+              <option value="earbud">蓝牙耳机</option>
+              <option value="sensor">低功耗传感器</option>
+              <option value="audio">音频处理链路</option>
+            </select>
+          </label>
+
+          <div id="taskList" class="task-list"></div>
+        </aside>
+
+        <section class="panel timeline-panel">
+          <div class="panel-head">
+            <h2>固定优先级调度器</h2>
+            <div class="segments" aria-label="仿真时间范围">
+              <button class="segment" data-horizon="60" type="button">60 ms</button>
+              <button class="segment active" data-horizon="120" type="button">120 ms</button>
+              <button class="segment" data-horizon="240" type="button">240 ms</button>
+            </div>
+          </div>
+
+          <div class="visual-grid">
+            <div class="chip-panel">
+              <canvas id="chipCanvas" width="520" height="290" aria-label="MCU 健康状态可视化"></canvas>
+            </div>
+            <div>
+              <div id="timeline" class="timeline" aria-label="任务执行时间线"></div>
+              <div id="legend" class="legend"></div>
+            </div>
+          </div>
+
+          <div id="analysisTable" class="table-wrap"></div>
+        </section>
+
+        <aside class="panel ai-panel">
+          <div class="panel-head">
+            <h2>TinyAI 日志诊断</h2>
+            <button id="analyzeBtn" class="small-btn" type="button">开始分析</button>
+          </div>
+          <textarea id="logInput" spellcheck="false" aria-label="嵌入式固件日志"></textarea>
+          <div id="findings" class="findings"></div>
+        </aside>
+      </section>
+    </main>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
